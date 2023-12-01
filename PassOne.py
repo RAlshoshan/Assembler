@@ -4,9 +4,8 @@ opcode = {'STL': '14',
           'LDA': '00',
           'COMP': '28',
           'JEQ': '30',
-          'J' : '02',
+          'J' : '3C',
           'STA': '0c',
-          'RSUB' : '4C',
           'LDL': '08',
           'LDX': '04',
           'TD': 'E0',
@@ -26,7 +25,7 @@ firstLine = inpFile.readline()
 outFile.write(firstLine)
 LF = firstLine.strip().split()
 Loc = int(LF[2],16)
-
+startAdd = Loc
 
 for n in inpFile.readlines():
     line = n.strip().split()
@@ -54,6 +53,14 @@ for n in inpFile.readlines():
 
         if line[0] == 'END':
             break
-    
+length=Loc-startAdd
+SYMTAB = {}
 inpFile.close()
 outFile.close()
+input_file = open('intermediate_file.txt', 'r')
+for n in input_file.readlines():
+    Line = n.strip().split()
+    if len(Line) >= 4 and Line[1] != '-' and Line[1] != 'START':
+        SYMTAB[Line[1]] = Line[0]
+
+input_file.close()
